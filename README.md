@@ -6,13 +6,18 @@ English phrase.
 
 ## Installation
 
-Clone this repository into `ComfyUI/custom_nodes` and install its dependency
-using the Python environment that runs ComfyUI:
+### ComfyUI Registry / Manager
+
+Open ComfyUI’s extension manager, search for **Hash Phrase**, install it, and restart ComfyUI.
+
+### Git
 
 ```bash
-git clone https://github.com/insanityfarm/ComfyUI-HashPhrase.git
-pip install -r ComfyUI-HashPhrase/requirements.txt
+cd /path/to/ComfyUI/custom_nodes
+git clone https://github.com/TensorClay/ComfyUI-HashPhrase.git
 ```
+
+Restart ComfyUI after cloning.
 
 Restart ComfyUI, then find **Hash Phrase** under `utils/text`.
 Hash Phrase requires ComfyUI 0.28.0 or newer.
@@ -44,5 +49,3 @@ Run the tests with:
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-Hash Phrase is released under the [MIT License](LICENSE) by Parker Smith.
