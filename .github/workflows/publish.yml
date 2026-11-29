@@ -1,45 +1,28 @@
-name: Publish to Comfy Registry
-
+name: Publish to Comfy registry
 on:
   workflow_dispatch:
-  release:
-    types: [published]
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "pyproject.toml"
 
 permissions:
-  contents: read
+  issues: write
 
 jobs:
   publish-node:
-    name: Publish custom node
+    name: Publish Custom Node to registry
     runs-on: ubuntu-latest
+    if: ${{ github.repository_owner == 'TensorClay' }}
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
-      - name: Verify release tag matches pyproject.toml
-        shell: bash
-        run: |
-          PROJECT_VERSION=$(python - <<'PY'
-          import tomllib
-          with open("pyproject.toml", "rb") as f:
-              print(tomllib.load(f)["project"]["version"])
-          PY
-          )
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          echo "pyproject.toml version: $PROJECT_VERSION"
-          echo "GitHub release version: $TAG_VERSION"
-          if [ "$PROJECT_VERSION" != "$TAG_VERSION" ]; then
-            echo "Version mismatch!"
-            exit 1
-          fi
-      - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/checkout@v4
         with:
-          python-version: "3.10"
-      - name: Install Comfy CLI
-        run: python -m pip install comfy-cli
-      - name: Publish to Comfy Registry
-        env:
-          REGISTRY_ACCESS_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
-        run: |
-          comfy --skip-prompt --no-enable-telemetry env
-          comfy node publish --token "$REGISTRY_ACCESS_TOKEN"
+          submodules: true
+      - name: Publish Custom Node
+        uses: Comfy-Org/publish-node-action@v1
+        with:
+          ## Add your own personal access token to your Github Repository secrets and reference it here.
+          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
